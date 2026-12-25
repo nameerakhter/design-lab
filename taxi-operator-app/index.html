@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five ideas for a taxi operator app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ef;--ink:#17181c;--soft:#5b5d66;--line:#d9d7cf}
+.dark{--bg:#121316;--ink:#f3f2ee;--soft:#a5a7b0;--line:#2e3037}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Anek Latin",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:72px 24px}
+h1{font-size:clamp(40px,7vw,80px);line-height:1;letter-spacing:-.03em;font-weight:800;margin:0 0 24px;max-width:12ch}
+.intro{max-width:56ch;color:var(--soft);margin:0 0 28px;font-size:20px}
+button,.open{font:600 17px/1 "Anek Latin",system-ui,sans-serif;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:16px 22px;text-decoration:none;cursor:pointer;display:inline-block}
+.links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.links a:not(.open){color:var(--ink)}
+section{border-top:1px solid var(--line);margin-top:72px;padding-top:36px}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+section p{color:var(--soft);margin:0 0 22px;max-width:52ch}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+figure{margin:0}
+img{width:100%;display:block;border-radius:28px;border:1px solid var(--line)}
+figcaption{color:var(--soft);font-size:16px;margin-top:10px}
+@media(max-width:700px){main{padding:40px 16px}.shots{grid-template-columns:repeat(3,72vw);overflow-x:auto;gap:14px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Five ideas for a taxi operator app</h1>
+<p class="intro">Fleet owners in India take bookings and assign drivers from a phone. What if the app was not a dashboard? Five clickable prototypes. Design explorations with made-up data.</p>
+<button id="theme" type="button">Show dark mode</button>
+<div id="list"></div>
+</main>
+<script>
+const concepts = [{"id": "1-the-gate", "name": "The gate", "line": "Trips wait as taxis at a gate. Fix the front one and it drives away."}, {"id": "2-the-day-is-a-road", "name": "The day is a road", "line": "The day is one winding road, and a car with no driver has no colour."}, {"id": "3-the-app-that-talks", "name": "The app that talks", "line": "An assistant says one thing in huge words. You tap an answer."}, {"id": "4-the-key-board", "name": "The key board", "line": "The office key wall. A key-shaped hole is a trip with no driver."}, {"id": "5-every-trip-is-a-poster", "name": "Every trip is a poster", "line": "Each trip paints its own street poster. Trouble tears it."}];
+const moments = ['Open the app', 'Take a booking', 'Fix a trip with no driver'];
+let theme = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';
+function draw() {
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.getElementById('theme').textContent = theme === 'dark' ? 'Show light mode' : 'Show dark mode';
+  document.getElementById('list').innerHTML = concepts.map((concept, index) => `<section>
+<h2>${index + 1}. ${concept.name}</h2><p>${concept.line}</p>
+<div class="links"><a class="open" href="concepts/${concept.id}/index.html?theme=${theme}">Open the prototype</a><a href="concepts/${concept.id}/README.md">Case study</a></div>
+<div class="shots">${moments.map((moment, step) => `<figure><img loading="lazy" src="media/${concept.id}/${step + 1}-${theme}.png" alt="${concept.name}: ${moment}"><figcaption>${moment}</figcaption></figure>`).join('')}</div>
+</section>`).join('');
+}
+document.getElementById('theme').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; draw(); };
+draw();
+</script>
+</body>
+</html>
